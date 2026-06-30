@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rabia 💕</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #ffd1ff 100%);
+    background-size: 200% 200%;
+    animation: bgMove 12s ease infinite;
+    overflow-x: hidden;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  @keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .card {
+    background: rgba(255,255,255,0.92);
+    border-radius: 28px;
+    padding: 40px 30px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+    text-align: center;
+    backdrop-filter: blur(6px);
+    position: relative;
+    z-index: 5;
+  }
+
+  .screen { display: none; animation: fadeIn 0.6s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    color: #e0245e;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+  .name {
+    color: #c2185b;
+    font-size: 2.6rem;
+    font-weight: 800;
+    margin-bottom: 18px;
+    display: block;
+    animation: pulse 1.8s ease infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  p.sub { color: #6b4a52; font-size: 1.05rem; margin-bottom: 26px; }
+
+  .btn {
+    border: none;
+    border-radius: 50px;
+    padding: 15px 34px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 8px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    color: #fff;
+  }
+  .btn-yes {
+    background: linear-gradient(135deg, #ff4081, #e0245e);
+    box-shadow: 0 8px 20px rgba(224,36,94,0.4);
+  }
+  .btn-yes:hover { transform: scale(1.08); }
+  .btn-no {
+    background: #9e9e9e;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  .choice-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .choice {
+    background: #fff;
+    border: 2px solid #ffc1d3;
+    border-radius: 20px;
+    padding: 22px 18px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #c2185b;
+    min-width: 130px;
+    transition: all 0.2s ease;
+    flex: 1 1 130px;
+  }
+  .choice:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: #e0245e;
+    box-shadow: 0 10px 24px rgba(224,36,94,0.25);
+  }
+  .choice .emoji { font-size: 2.2rem; display: block; margin-bottom: 8px; }
+  .choice.selected { background: #ffe3ec; border-color: #e0245e; }
+
+  label.field {
+    display: block;
+    text-align: left;
+    color: #6b4a52;
+    font-weight: 600;
+    margin: 14px 4px 6px;
+  }
+  input[type=date], input[type=time] {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #ffc1d3;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    color: #c2185b;
+    background: #fff;
+    outline: none;
+  }
+  input:focus { border-color: #e0245e; }
+
+  .summary {
+    background: #fff0f5;
+    border-radius: 18px;
+    padding: 20px;
+    margin: 18px 0;
+    text-align: left;
+    color: #6b4a52;
+    font-size: 1.05rem;
+    line-height: 1.9;
+  }
+  .summary b { color: #c2185b; }
+
+  .send-btn {
+    display: inline-block;
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 6px;
+    box-shadow: 0 8px 20px rgba(37,211,102,0.35);
+    transition: transform 0.15s ease;
+  }
+  .send-btn:hover { transform: scale(1.05); }
+  .send-btn.mail { background: #5b6ef5; box-shadow: 0 8px 20px rgba(91,110,245,0.35); }
+
+  .heart {
+    position: fixed;
+    bottom: -40px;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp linear forwards;
+  }
+  @keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .back {
+    background: none; border: none; color: #b08; cursor: pointer;
+    font-size: 0.9rem; margin-top: 18px; text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 30px 20px; border-radius: 22px; }
+    h1 { font-size: 1.65rem; }
+    .name { font-size: 2.1rem; }
+    p.sub { font-size: 1rem; }
+    .btn { padding: 14px 28px; font-size: 1.05rem; }
+    .choice { min-width: 110px; padding: 18px 14px; flex: 1 1 110px; }
+    .choice .emoji { font-size: 1.9rem; }
+    .send-btn { font-size: 1rem; padding: 14px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Ekran 1: Teklif -->
+  <div class="screen active" id="screen1">
+    <h1>💖 Sana bir sorum var 💖</h1>
+    <span class="name">Rabia</span>
+    <p class="sub">Benimle çıkar mısın?</p>
+    <div id="btnArea">
+      <button class="btn btn-yes" id="yesBtn" onclick="goTo('screen2')">Evet 💕</button>
+      <button class="btn btn-no" id="noBtn">Hayır</button>
+    </div>
+  </div>
+
+  <!-- Ekran 2: Kahve / Yemek -->
+  <div class="screen" id="screen2">
+    <h1>Yaşasııın! 🎉</h1>
+    <p class="sub">Birlikte ne yapmak istersin?</p>
+    <div class="choice-grid">
+      <div class="choice" onclick="pickActivity('Kahve ☕', 'screen4')">
+        <span class="emoji">☕</span>Kahve
+      </div>
+      <div class="choice" onclick="pickActivity('Yemek 🍽️', 'screen3')">
+        <span class="emoji">🍽️</span>Yemek
+      </div>
+    </div>
+  </div>
+
+  <!-- Ekran 3: Yemek türü -->
+  <div class="screen" id="screen3">
+    <h1>Ne yemek istersin? 😋</h1>
+    <p class="sub">Birini seç</p>
+    <div class="choice-grid">
+      <div class="choice" onclick="pickFood('Pizza 🍕')"><span class="emoji">🍕</span>Pizza</div>
+      <div class="choice" onclick="pickFood('Hamburger 🍔')"><span class="emoji">🍔</span>Hamburger</div>
+      <div class="choice" onclick="pickFood('Makarna 🍝')"><span class="emoji">🍝</span>Makarna</div>
+      <div class="choice" onclick="pickFood('Sushi 🍣')"><span class="emoji">🍣</span>Sushi</div>
+      <div class="choice" onclick="pickFood('Steak 🥩')"><span class="emoji">🥩</span>Steak</div>
+      <div class="choice" onclick="pickFood('Tatlı 🍰')"><span class="emoji">🍰</span>Tatlı</div>
+    </div>
+    <button class="back" onclick="goTo('screen2')">← Geri</button>
+  </div>
+
+  <!-- Ekran 4: Tarih & Saat -->
+  <div class="screen" id="screen4">
+    <h1>Ne zaman buluşalım? 📅</h1>
+    <p class="sub">Sana uygun tarih ve saati seç</p>
+    <label class="field">Tarih</label>
+    <input type="date" id="dateInput">
+    <label class="field">Saat</label>
+    <input type="time" id="timeInput" value="19:00">
+    <br><br>
+    <button class="btn btn-yes" onclick="finish()">Tamam 💕</button>
+    <button class="back" onclick="goTo('screen2')">← Geri</button>
+  </div>
+
+  <!-- Ekran 5: Özet & Gönder -->
+  <div class="screen" id="screen5">
+    <h1>Harika! 🥰</h1>
+    <p class="sub">Seçimlerini ona gönder, o da görsün 💌</p>
+    <div class="summary" id="summary"></div>
+    <a href="#" class="send-btn" id="waBtn" target="_blank">📱 Cevabını WhatsApp'tan gönder</a>
+  </div>
+
+</div>
+
+<script>
+  // ====== AYAR: Telefon numarasını buraya yaz (ülke koduyla, + olmadan) ======
+  // Örn: 905551112233  -> Türkiye için 90 + numara (kendi numaran)
+  const TELEFON = "905313006785";           // İbrahim'in numarası (90 + numara)
+
+  let secimler = { aktivite: "", yemek: "", tarih: "", saat: "" };
+
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id === 'screen2') confetti();
+  }
+
+  function pickActivity(label, next) {
+    secimler.aktivite = label;
+    if (next === 'screen4') secimler.yemek = ""; // kahve seçilince yemek yok
+    goTo(next);
+  }
+
+  function pickFood(label) {
+    secimler.yemek = label;
+    goTo('screen4');
+  }
+
+  function finish() {
+    const d = document.getElementById('dateInput').value;
+    const t = document.getElementById('timeInput').value;
+    if (!d) { alert('Lütfen bir tarih seç 💕'); return; }
+    secimler.tarih = formatDate(d);
+    secimler.saat = t;
+
+    let html = `<div>💞 <b>Rabia, EVET dedi!</b></div>
+                <div>🎈 Aktivite: <b>${secimler.aktivite}</b></div>`;
+    if (secimler.yemek) html += `<div>🍴 Yemek: <b>${secimler.yemek}</b></div>`;
+    html += `<div>📅 Tarih: <b>${secimler.tarih}</b></div>
+             <div>⏰ Saat: <b>${secimler.saat}</b></div>`;
+    document.getElementById('summary').innerHTML = html;
+
+    let mesaj = `Rabia EVET dedi! 💕%0A`
+      + `Aktivite: ${secimler.aktivite}%0A`
+      + (secimler.yemek ? `Yemek: ${secimler.yemek}%0A` : ``)
+      + `Tarih: ${secimler.tarih}%0A`
+      + `Saat: ${secimler.saat}`;
+
+    const wa = TELEFON
+      ? `https://wa.me/${TELEFON}?text=${mesaj}`
+      : `https://wa.me/?text=${mesaj}`;
+    document.getElementById('waBtn').href = wa;
+
+    goTo('screen5');
+    confetti(); confetti();
+  }
+
+  function formatDate(s) {
+    const [y,m,d] = s.split('-');
+    const aylar = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+    return `${parseInt(d)} ${aylar[parseInt(m)-1]} ${y}`;
+  }
+
+  // ====== "Hayır" butonu kaçar ======
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.getElementById('yesBtn');
+  function dodge() {
+    // Buton boyutunu hesaba katıp ekran içinde kalmasını garantile (mobilde de güvenli)
+    const w = noBtn.offsetWidth || 90;
+    const h = noBtn.offsetHeight || 50;
+    const margin = 10;
+    const x = margin + Math.random() * Math.max(1, window.innerWidth  - w - margin*2);
+    const y = margin + Math.random() * Math.max(1, window.innerHeight - h - margin*2);
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top  = y + 'px';
+    noBtn.style.transform = 'scale(' + (0.65 + Math.random()*0.25) + ')';
+    // Evet butonu her kaçışta büyür
+    let cur = parseFloat(yesBtn.dataset.scale || '1');
+    cur = Math.min(cur + 0.12, 2.2);
+    yesBtn.dataset.scale = cur;
+    yesBtn.style.transform = 'scale(' + cur + ')';
+  }
+  noBtn.addEventListener('mouseover', dodge);
+  noBtn.addEventListener('mousedown', dodge);
+  noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); dodge(); }, {passive:false});
+  noBtn.addEventListener('click', function(e){ e.preventDefault(); dodge(); });
+
+  // ====== Kalpler & konfeti ======
+  const emojis = ['💖','💕','💗','💓','💞','❤️','🌹','✨'];
+  function spawnHeart() {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.fontSize = (18 + Math.random()*26) + 'px';
+    h.style.animationDuration = (5 + Math.random()*5) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 10000);
+  }
+  setInterval(spawnHeart, 600);
+
+  function confetti() {
+    for (let i=0;i<30;i++) setTimeout(spawnHeart, i*40);
+  }
+</script>
+</body>
+</html>
